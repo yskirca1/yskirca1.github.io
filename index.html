@@ -263,6 +263,7 @@
     .gorseller img, .gorseller video { width: 100%; height: auto; display: block; border: 1px solid var(--cizgi); border-radius: 8px; background: #1a1d24; }
     .gorsel-not { font-size: 0.9rem; font-style: italic; color: var(--ikincil); margin: 0; }
     .gorseller figure { margin: 0; }
+    .gorseller.on-gorsel { margin: 1.25rem 0 0; }
     .gorseller figcaption { margin-top: 0.5rem; font-size: 0.85rem; line-height: 1.5; }
     .adimlar { margin: 0; }
     .adimlar dt { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vurgu); margin-top: 1.4rem; }
@@ -557,18 +558,18 @@
         </div>
         <p class="proje-alt" data-m="rrAlt"></p>
         <p class="proje-ozet" data-m="rrOzet"></p>
+        <div class="gorseller on-gorsel">
+          <!-- ReviewRadar'ın 16 saniyelik sessiz demosu: görününce kendiliğinden ve döngüde oynar -->
+          <video id="rrDemo" width="1280" height="800" muted loop playsinline preload="metadata" poster="img/reviewradar.webp" data-m-aria="rrVideoAlt">
+            <source src="img/reviewradar-demo.mp4" type="video/mp4">
+          </video>
+        </div>
         <div class="proje-baglanti">
           <a class="dugme" href="https://yusufselimkirca.com/reviewradar/" target="_blank" rel="noopener" data-m="rrDugme"></a>
           <span data-paylasim="reviewradar"></span>
         </div>
         <details class="proje-detay">
           <summary data-m="detaylar"></summary>
-          <div class="gorseller">
-            <!-- ReviewRadar'ın 16 saniyelik sessiz demosu: kendiliğinden ve döngüde oynar -->
-            <video id="rrDemo" width="1280" height="800" muted loop playsinline preload="metadata" poster="img/reviewradar.webp" data-m-aria="rrVideoAlt">
-              <source src="img/reviewradar-demo.mp4" type="video/mp4">
-            </video>
-          </div>
           <dl class="adimlar">
             <dt data-m="sorun"></dt>      <dd data-m="rrSorun"></dd>
             <dt data-m="neYaptim"></dt>   <dd data-m="rrNeYaptim"></dd>
@@ -586,17 +587,19 @@
         </div>
         <p class="proje-alt" data-m="panelAlt"></p>
         <p class="proje-ozet" data-m="panelOzet"></p>
+        <div class="gorseller on-gorsel">
+          <figure>
+            <img src="img/panel-ornek.webp" srcset="img/panel-ornek-720.webp 720w, img/panel-ornek.webp 1440w" sizes="(min-width: 44rem) 44rem, 100vw" width="1440" height="900" loading="lazy" data-m-alt="panelOrnekAlt" alt="">
+            <figcaption class="gorsel-not" data-m="panelOrnekNot"></figcaption>
+          </figure>
+        </div>
         <div class="proje-baglanti">
           <span data-paylasim="panel"></span>
         </div>
         <details class="proje-detay">
           <summary data-m="detaylar"></summary>
-          <div class="gorseller iki">
-            <img src="img/panel-giris.webp" srcset="img/panel-giris-720.webp 720w, img/panel-giris.webp 1424w" sizes="(min-width: 44rem) 21rem, 100vw" width="1424" height="884" loading="lazy" data-m-alt="panelGirisAlt" alt="">
-            <figure>
-              <img src="img/panel-ornek.webp" srcset="img/panel-ornek-720.webp 720w, img/panel-ornek.webp 1440w" sizes="(min-width: 44rem) 21rem, 100vw" width="1440" height="900" loading="lazy" data-m-alt="panelOrnekAlt" alt="">
-              <figcaption class="gorsel-not" data-m="panelOrnekNot"></figcaption>
-            </figure>
+          <div class="gorseller">
+            <img src="img/panel-giris.webp" srcset="img/panel-giris-720.webp 720w, img/panel-giris.webp 1424w" sizes="(min-width: 44rem) 44rem, 100vw" width="1424" height="884" loading="lazy" data-m-alt="panelGirisAlt" alt="">
           </div>
           <dl class="adimlar">
             <dt data-m="sorun"></dt>      <dd data-m="panelSorun"></dd>
