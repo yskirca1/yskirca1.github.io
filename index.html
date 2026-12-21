@@ -399,7 +399,15 @@
     .sehir-secici button { min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--cizgi); border-radius: 999px; background: none; font-size: 0.9rem; transition: background 0.2s, color 0.2s; }
     .sehir-secici button:hover { border-color: var(--vurgu); }
     .sehir-secici button[aria-pressed="true"] { background: var(--vurgu); border-color: var(--vurgu); color: var(--vurgu-uzeri); }
-    .panel-izgara { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, 1fr); align-content: start; gap: 0.5rem; margin: 0; padding: 1rem 1.25rem 1.25rem; list-style: none; overflow-y: auto; }
+    .panel-kaydir { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+    .panel-notlar { display: grid; gap: 1rem; padding: 1rem 1.25rem 0; }
+    .panel-notlar[hidden] { display: none; }
+    .gezi-not { border-left: 3px solid var(--vurgu); padding-left: 1rem; }
+    .gezi-not p { margin: 0; max-width: 40rem; }
+    .gezi-not .gezi-not-bas { display: flex; align-items: baseline; gap: 0.75rem; }
+    .gezi-not b { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; }
+    .gezi-puan { color: var(--vurgu); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .panel-izgara { display: grid; grid-template-columns: repeat(2, 1fr); align-content: start; gap: 0.5rem; margin: 0; padding: 1rem 1.25rem 1.25rem; list-style: none; }
     .panel-izgara button { aspect-ratio: 4 / 5; height: auto; border-radius: 6px; overflow: hidden; background: var(--cizgi); }
     .ulke-listesi button { background: none; border: 0; padding: 0.15rem 0; color: var(--vurgu); text-decoration: underline; text-underline-offset: 0.2em; font-size: inherit; }
 
@@ -453,6 +461,7 @@
       .panel-izgara { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; padding: 1.25rem 1.75rem 1.75rem; }
       .panel-bas { padding: 1.75rem 1.75rem 0.25rem; }
       .sehir-secici { padding: 0.75rem 1.75rem 0; }
+      .panel-notlar { padding: 1.25rem 1.75rem 0; }
     }
 
     /* Hareket azaltma tercihi */
@@ -708,7 +717,10 @@
     </button>
   </div>
   <ul class="sehir-secici" id="sehirSecici" role="group"></ul>
-  <ul class="panel-izgara" id="panelIzgara"></ul>
+  <div class="panel-kaydir" id="panelKaydir">
+    <div class="panel-notlar" id="panelNotlar" hidden></div>
+    <ul class="panel-izgara" id="panelIzgara"></ul>
+  </div>
 </dialog>
 
 <!-- ================= FOTOĞRAF BÜYÜTME KUTUSU ================= -->
@@ -769,17 +781,17 @@ const ULKE_ADLARI = {
 // Şu sıralar: Hakkımda'nın altında görünen kısa liste. Ayda bir güncellemek yeter.
 // tarih: "YIL-AY" (ay adı dile göre kendiliğinden yazılır)
 // linkedin: o maddeyle ilgili LinkedIn paylaşımının adresi (boşsa bağlantı görünmez)
-const SU_SIRALAR_TARIH = "2026-11";
+const SU_SIRALAR_TARIH = "2026-12";
 const SU_SIRALAR = [
   { tr: "İTÜ'de bitirme projem üzerinde çalışıyorum.", en: "Working on my graduation project at ITU.", linkedin: "" },
   { tr: "ReviewRadar'ı geliştirmeye devam ediyorum.", en: "Continuing to develop ReviewRadar.", linkedin: "" },
-  { tr: "Kontrol Paneli'ni ekibin günlük işine yerleştiriyoruz.", en: "Rolling the dashboard out into the team's daily work.", linkedin: "" }
+  { tr: "Ekipçe her gün kullandığımız Kontrol Paneli'ni bölgelere yayıyoruz.", en: "Expanding the dashboard our team uses every day to the bank's regions.", linkedin: "" }
 ];
 
 const SON_DURAKLAR = [
+  { ulke: "IT", tarihler: ["2026-12"], sehirler: { tr: "Bologna", en: "Bologna" } },
   { ulke: "JP", tarihler: ["2026-01", "2026-07"], sehirler: { tr: "Tokyo, Osaka, Kyoto", en: "Tokyo, Osaka, Kyoto" } },
-  { ulke: "MU", tarihler: ["2025-07"] },
-  { ulke: "IT", tarihler: ["2024-12"], sehirler: { tr: "Venedik", en: "Venice" } }
+  { ulke: "MU", tarihler: ["2025-07"] }
 ];
 
 // Bekleyenler: adres gelince tırnakların arasına yaz, gerisi kendiliğinden açılır.
@@ -882,6 +894,15 @@ const FOTOGRAFLAR = [
   { dosya: "img/jp-17.webp", ulke: "JP", sehir: "Kyoto", tr: "Arashiyama'da nehir, Kyoto", en: "The river at Arashiyama, Kyoto" },
   { dosya: "img/jp-22.webp", ulke: "JP", sehir: "Kyoto", tr: "Fushimi Inari girişi, Kyoto", en: "The entrance to Fushimi Inari, Kyoto" },
 
+  // İtalya · Aralık 2026
+  { dosya: "img/it-b1.webp", ulke: "IT", sehir: "Bologna", tr: "Bologna'nın merkezinde bir cadde", en: "A street in the centre of Bologna" },
+  { dosya: "img/it-b2.webp", ulke: "IT", sehir: "Bologna", tr: "Yağmurda revaklar", en: "Porticoes in the rain" },
+  { dosya: "img/it-b3.webp", ulke: "IT", sehir: "Bologna", tr: "Kapalı bir çarşı", en: "A covered arcade" },
+  { dosya: "img/it-b4.webp", ulke: "IT", sehir: "Bologna", tr: "Bir bazilikanın içinde dev güneş", en: "A giant sun inside a basilica" },
+  { dosya: "img/it-b5.webp", ulke: "IT", sehir: "Bologna", tr: "Vitray pencereler", en: "Stained-glass windows" },
+  { dosya: "img/it-b6.webp", ulke: "IT", sehir: "Bologna", tr: "Bir kilisenin tavanı", en: "A church ceiling" },
+  { dosya: "img/it-b7.webp", ulke: "IT", sehir: "Bologna", tr: "Turuncu bir çan kulesi", en: "An orange bell tower" },
+  { dosya: "img/it-b8.webp", ulke: "IT", sehir: "Bologna", tr: "Pizza molası", en: "A pizza break" },
   // İtalya · Aralık 2024
   { dosya: "img/it-03.webp", ulke: "IT", sehir: { tr: "Venedik", en: "Venice" }, tr: "Bir çiçekçi", en: "A flower shop" },
   { dosya: "img/it-04.webp", ulke: "IT", sehir: { tr: "Venedik", en: "Venice" }, tr: "Kanal Grande", en: "The Grand Canal" },
@@ -949,6 +970,33 @@ const FOTOGRAFLAR = [
   { dosya: "img/mu-29.webp", ulke: "MU", sehir: "Black River Gorges", tr: "Manzaraya bakan bir maymun", en: "A monkey with a view" }
 ];
 
+// Gezi notları ve puanlar: haritada ülkeye tıklayınca açılan pencerede, fotoğrafların üstünde görünür.
+//   ulke:  iki harfli ülke kodu
+//   sehir: FOTOGRAFLAR'daki şehir adının aynısı; ülkenin tamamı için yazıyorsan bu satırı hiç koyma (küçük ülkeler)
+//   puan:  10 üzerinden (8.5 gibi yarım puan olur); puan vermek istemezsen satırı koyma
+//   tr/en: not metni
+// Örnek: { ulke: "IT", sehir: "Bologna", puan: 8, tr: "…", en: "…" },
+const GEZI_NOTLARI = [
+  { ulke: "IT", sehir: "Bologna",
+    tr: "Küçük ve sevimli bir şehir. Neredeyse bütün merkez sokaklarında uzanan revaklar hem güzel hem işe yarıyor, yağmurdan bizi çok korudu. Kiliseler dışında görecek pek fazla şey yok. Pizzası Napoli'de yediklerim kadar iyi değildi ama dondurması harikaydı. On saatlik tatlı bir kaçamaktı, benim için tek seferlik bir durak.",
+    en: "A small, charming city. The porticoes that run along almost every street in the centre are both beautiful and useful; they kept us dry in the rain. Beyond the churches there isn't a lot to see. The pizza wasn't as good as what I had in Naples, but the gelato was wonderful. A sweet ten-hour getaway, and a one-time stop for me." },
+  { ulke: "IT", sehir: { tr: "Venedik", en: "Venice" },
+    tr: "Küçücük bir şehir. Her yeni sokakta “ben buradan daha önce geçmemiş miydim?” diyorsunuz, tam o sırada karşınıza bambaşka bir manzara çıkıyor. Beş saatte neredeyse bütün sokaklarını gezebilirsiniz.",
+    en: "A tiny city. On every new street you think “haven't I been here before?”, and right then a completely different view appears. You can walk nearly all of its streets in five hours." },
+  { ulke: "JP",
+    tr: "İki kez gittim, yine giderim. On beş gün üç şehir için fazlaydı; ya daha çok şehir gezin ya da daha kısa kalın. Temmuzun ikinci yarısı aşırı sıcak. Ramen yiyin, bir de yakiniku restoranında masada wagyu pişirin. Helal seçenekler kısıtlı ama var. Airbnb evleri uygun ve kaliteli, yalnız metrekaresine bakın.",
+    en: "I've been twice and I'd go again. Fifteen days was too long for three cities; see more cities or stay for less. The second half of July is extremely hot. Have ramen, and grill wagyu at your table in a yakiniku restaurant. Halal options are limited, but they exist. Airbnb homes are affordable and good, just check the floor area." },
+  { ulke: "JP", sehir: "Osaka",
+    tr: "Japonya'da en çok burayı sevdim. Sakin bir şehir, insanları çok sıcakkanlı. Bir karaoke barda şarkı söyledim, bana içecek bile ısmarladılar.",
+    en: "My favourite place in Japan. A calm city with very warm people. I sang in a karaoke bar and they even bought me a drink." },
+  { ulke: "MU",
+    tr: "Sakin, bomboş bir ada. Tatil için gidilebilir ama tavsiyem kuzeyindeki Seyşeller'e gidip oradaki doğal güzelliklerin tadını çıkarmanız.",
+    en: "A quiet, empty island. It works for a holiday, but my advice is to go to the Seychelles to its north and enjoy the nature there instead." },
+  { ulke: "CU",
+    tr: "Sahili güzeldi, hakkını yemeyeyim. Onun dışında benim için iyi bir deneyim olmadı, gitmeye değer bulmadım.",
+    en: "The beach was lovely, I'll give it that. Beyond that it wasn't a good experience for me, and I didn't find it worth the trip." }
+];
+
 // E-posta parçalı yazılır ki adres toplayan robotlar kolayca bulamasın.
 const EPOSTA = ["yskirca", "gmail", "com"];
 
@@ -996,11 +1044,11 @@ const METINLER = {
     rrVideoAlt: "ReviewRadar demosu: termos aranıyor, en sık şikâyetler, kimin şikâyet ettiği, öneriler ve müşterilerin sevdikleri gösteriliyor",
 
     panelBaslik: "Firma Ortakları Kontrol Paneli",
-    panelDurum: "Kullanıma alınıyor",
+    panelDurum: "Her gün kullanılıyor",
     panelAlt: "Her ay yeniden hazırlanan raporlardan kalıcı bir araca",
     panelSorun: "Ekip olarak her ay aynı verileri farklı Excel raporlarından derliyor, listeleri sıfırdan oluşturuyorduk. Her kişinin elinde verinin farklı bir versiyonu oluyordu, şubelere iletilmesi de ayrı bir iş yüküydü.",
     panelNeYaptik: "<a href=\"https://www.linkedin.com/in/beyza%C3%A7iftci/\" target=\"_blank\" rel=\"noopener\">Beyza Çiftci Aytunç</a> ile birlikte, bu tekrar eden işleri tek bir panelde toplamaya karar verdik ve paneli yapay zekâ destekli araçlarla geliştirdik. Panel, firma ortağı performansını bankadan şubeye kadar her seviyede izlemeyi sağlıyor. Temsilcilere günlük öncelik listeleri ve aksiyon dosyaları hazırlıyor. Kullanıcıların sade bir dille sordukları soruları müşteri listesine çeviriyor. Yönetim raporunu da kendisi oluşturuyor.",
-    panelSonuc: "Örnek verilerle yaptığımız sunumun ardından çalışma ödüllendirildi. Panel şimdi ekibin günlük işinin bir parçası olmak üzere kullanıma alınıyor.",
+    panelSonuc: "Örnek verilerle yaptığımız sunumun ardından çalışma ödüllendirildi. Panel artık ekibimizin her gün kullandığı bir araç; bölgeler de kullanmaya başlıyor.",
     panelNot: "Ekran görüntüleri örnek verilerle hazırlanmıştır.",
     panelOrnekNot: "Uygulama içi ekranda tasarımdan veriye her şey temsilidir, orijinal uygulama değildir.",
     panelGirisAlt: "Kontrol Paneli giriş ekranı",
@@ -1061,11 +1109,11 @@ const METINLER = {
     rrVideoAlt: "ReviewRadar demo: searching for thermos, showing the most common complaints, who complains, recommendations and what customers like",
 
     panelBaslik: "Business Partners Dashboard",
-    panelDurum: "Rolling out",
+    panelDurum: "In daily use",
     panelAlt: "From monthly rebuilt reports to a lasting tool",
     panelSorun: "Every month, our team pulled the same data from different Excel reports and rebuilt the same lists from scratch. Everyone ended up with a slightly different version of the numbers, and getting them to branches was a job of its own.",
     panelNeYaptik: "Together with <a href=\"https://www.linkedin.com/in/beyza%C3%A7iftci/\" target=\"_blank\" rel=\"noopener\">Beyza Çiftci Aytunç</a>, we decided to bring this repetitive work into a single dashboard and built it with AI-assisted tools. It tracks business partner performance at every level, from the whole bank down to individual branches. It prepares daily priority lists and action files for representatives, turns questions asked in plain language into customer lists, and generates the management report on its own.",
-    panelSonuc: "After we presented it with sample data, the work received an award. The dashboard is now being rolled out to become part of the team's daily routine.",
+    panelSonuc: "After we presented it with sample data, the work received an award. Our team now uses the dashboard every day, and the bank's regions are starting to use it too.",
     panelNot: "Screenshots use sample data.",
     panelOrnekNot: "In the in-app screen, everything from design to data is representative; it is not the original application.",
     panelGirisAlt: "Dashboard sign-in screen",
@@ -1445,7 +1493,7 @@ function ulkeListesiniYaz() {
     .sort((a, b) => a.ad.localeCompare(b.ad, dil))
     .forEach(u => {
       const li = document.createElement("li");
-      if (ulkeFotolari(u.k).length) {
+      if (panelVar(u.k)) {
         // Fotoğrafı olan ülke: klavyeyle de açılabilsin diye düğme
         const dugme = document.createElement("button");
         dugme.type = "button"; dugme.textContent = u.ad;
@@ -1498,16 +1546,20 @@ let panelUlke = null, panelSehir = null;
 
 function sehirAdi(s) { return typeof s === "string" ? s : (s ? s[dil] : ""); }
 function ulkeFotolari(kod) { return FOTOGRAFLAR.filter(f => f.ulke === kod); }
+function ulkeNotlari(kod) { return GEZI_NOTLARI.filter(n => n.ulke === kod); }
+function panelVar(kod) { return ulkeFotolari(kod).length > 0 || ulkeNotlari(kod).length > 0; }
+function puanYaz(p) { return new Intl.NumberFormat(dil, { maximumFractionDigits: 1 }).format(p) + "/10"; }
 
 function paneliYaz() {
   const hepsi = ulkeFotolari(panelUlke);
-  const sehirler = [...new Set(hepsi.map(f => sehirAdi(f.sehir)).filter(Boolean))];
+  const notlar = ulkeNotlari(panelUlke);
+  const sehirler = [...new Set([...notlar, ...hepsi].map(f => sehirAdi(f.sehir)).filter(Boolean))];
   // Şehri yazılmamış fotoğraflar, başka şehirler de varsa "Diğer" düğmesinde toplanır ("" = diğer)
   if (sehirler.length && hepsi.some(f => !sehirAdi(f.sehir))) sehirler.push("");
   const uyar = (f, sehir) => sehirAdi(f.sehir) === sehir || (sehir === "" && !sehirAdi(f.sehir));
   const liste = panelSehir === null ? hepsi : hepsi.filter(f => uyar(f, panelSehir));
   document.getElementById("panelBaslik").textContent = ulkeAdi(panelUlke);
-  document.getElementById("panelAlt").textContent = hepsi.length + " " + m("fotoAdet") + (sehirler.length === 1 && sehirler[0] ? " · " + sehirler[0] : "");
+  document.getElementById("panelAlt").textContent = (hepsi.length ? hepsi.length + " " + m("fotoAdet") : "") + (sehirler.length === 1 && sehirler[0] ? " · " + sehirler[0] : "");
 
   // Şehir düğmeleri (tek şehir varsa gösterilmez)
   const secici = document.getElementById("sehirSecici");
@@ -1519,7 +1571,7 @@ function paneliYaz() {
     const dugme = document.createElement("button");
     dugme.type = "button";
     const adet = sehir === null ? hepsi.length : hepsi.filter(f => uyar(f, sehir)).length;
-    dugme.textContent = (sehir === null ? m("tumu") : sehir || m("diger")) + " (" + adet + ")";
+    dugme.textContent = (sehir === null ? m("tumu") : sehir || m("diger")) + (adet ? " (" + adet + ")" : "");
     dugme.setAttribute("aria-pressed", panelSehir === sehir);
     dugme.addEventListener("click", () => {
       panelSehir = sehir;
@@ -1530,17 +1582,31 @@ function paneliYaz() {
     li.append(dugme); secici.append(li);
   });
 
+  // Notlar: "Tümü" seçiliyken ülkenin bütün notları, şehir seçiliyken yalnızca o şehrinki
+  const notKutusu = document.getElementById("panelNotlar");
+  notKutusu.innerHTML = "";
+  notlar.filter(n => panelSehir === null || sehirAdi(n.sehir) === panelSehir).forEach(n => {
+    const kutu = document.createElement("div"), bas = document.createElement("p"), ad = document.createElement("b");
+    kutu.className = "gezi-not"; bas.className = "gezi-not-bas";
+    ad.textContent = sehirAdi(n.sehir) || ulkeAdi(n.ulke); bas.append(ad);
+    if (n.puan != null) { const p = document.createElement("span"); p.className = "gezi-puan"; p.textContent = puanYaz(n.puan); bas.append(p); }
+    kutu.append(bas);
+    if (n[dil]) { const y = document.createElement("p"); y.textContent = n[dil]; kutu.append(y); }
+    notKutusu.append(kutu);
+  });
+  notKutusu.hidden = !notKutusu.children.length;
+
   const izgara = document.getElementById("panelIzgara");
   izgara.innerHTML = "";
   liste.forEach((f, sira) => izgara.append(kucukFoto(f, liste, sira)));
 }
 
 function ulkePaneliAc(kod) {
-  if (!ulkeFotolari(kod).length) return;
+  if (!panelVar(kod)) return;
   panelUlke = kod; panelSehir = null;
   paneliYaz();
   ulkePanel.showModal();
-  document.getElementById("panelIzgara").scrollTop = 0;
+  document.getElementById("panelKaydir").scrollTop = 0;
 }
 
 document.getElementById("panelKapat").addEventListener("click", () => ulkePanel.close());
@@ -1774,7 +1840,7 @@ function veriYukle(dosya) {
       yol.setAttribute("d", u.d);
     });
     noktalar.forEach(n => svg.append(n.alan, n.gorunen));   // noktalar en üstte
-    svg.querySelectorAll("[data-k]").forEach(el => el.classList.toggle("fotolu", ulkeFotolari(el.dataset.k).length > 0));
+    svg.querySelectorAll("[data-k]").forEach(el => el.classList.toggle("fotolu", panelVar(el.dataset.k)));
     yuklendi = true;
     document.getElementById("haritaDurum").hidden = true;
     gorunumuUygula();
@@ -1868,7 +1934,7 @@ svg.addEventListener("pointerleave", () => { ipucu.hidden = true; });
 svg.addEventListener("click", e => {
   if (Date.now() - sonSurukleme < 300) return;
   const hedef = e.target.closest("[data-k]");
-  if (hedef && ulkeFotolari(hedef.dataset.k).length) { ipucu.hidden = true; ulkePaneliAc(hedef.dataset.k); return; }
+  if (hedef && panelVar(hedef.dataset.k)) { ipucu.hidden = true; ulkePaneliAc(hedef.dataset.k); return; }
   ipucuGoster(e);
   clearTimeout(ipucuZamani);
   ipucuZamani = setTimeout(() => { ipucu.hidden = true; }, 2500);
@@ -1892,7 +1958,7 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
    seçilince (adres #projeler gibi olur) yalnızca o bölüm gösterilir.
    Üstteki ada tıklamak ana sayfaya döndürür; tarayıcının geri tuşu da çalışır.
    ================================================================== */
-const SAYFALAR = ["hakkimda", "projeler", "geziler", "iletisim"];
+const SAYFALAR = ["hakkimda", "projeler", "ozgecmis", "geziler", "iletisim"];
 
 function sayfayiGoster() {
   const secili = location.hash.slice(1);
