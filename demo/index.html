@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kontrol Paneli · temsili demo</title>
+<link rel="icon" type="image/png" href="/img/ikon-64.png">
+<style>
+  :root { --bg:#121211; --yuzey:#1a1a19; --yuzey2:#232321; --cizgi:#33332f; --metin:#fff; --metin2:#c3c2b7; --soluk:#8f8e86; --vurgu:#4cc38a; --vurgu-yumusak:#1d3329; --uyari:#f0c46a; --uyari-yumusak:#3a2e14; color-scheme:dark; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--metin); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid var(--vurgu); outline-offset:2px; }
+  svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .ray { position:fixed; inset:0 auto 0 0; width:72px; background:var(--yuzey); border-right:1px solid var(--cizgi); display:flex; flex-direction:column; align-items:center; gap:14px; padding:18px 0; color:var(--soluk); }
+  .ray i { width:46px; height:42px; display:grid; place-items:center; border-radius:10px; }
+  .ray i.etkin { background:var(--vurgu-yumusak); color:var(--vurgu); }
+  .foy { margin-top:auto; width:50px; height:50px; border-radius:50%; border:0; background:var(--vurgu); color:#0b0b0b; display:grid; place-items:center; }
+  .foy svg { width:32px; height:32px; }
+  .foy-ad { font-size:12px; font-weight:700; color:var(--vurgu); margin-top:-9px; }
+  .balon { position:fixed; left:82px; bottom:24px; max-width:260px; background:var(--yuzey2); border:1px solid var(--vurgu); border-radius:14px; padding:12px 14px; font-size:14px; z-index:5; }
+  .balon button { margin-top:8px; background:var(--vurgu); color:#0b0b0b; border:0; border-radius:8px; padding:5px 10px; font-weight:600; }
+  main { margin-left:72px; padding:24px clamp(14px,3vw,36px) 48px; max-width:1200px; }
+  .ust { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  h1 { font-size:24px; }
+  .geri { color:var(--vurgu); text-decoration:none; font-weight:600; }
+  .not { color:var(--soluk); font-size:13px; margin-bottom:18px; }
+  .etiket { display:inline-block; background:var(--uyari-yumusak); color:var(--uyari); font-weight:700; font-size:11px; padding:3px 9px; border-radius:20px; letter-spacing:.05em; }
+  .cipler { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .cip { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:20px; padding:6px 13px; font-size:14px; }
+  .cip[aria-pressed="true"] { background:var(--vurgu-yumusak); border-color:var(--vurgu); color:var(--vurgu); }
+  .izgara { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:16px; align-items:start; }
+  .kart { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:14px; padding:16px; }
+  h2 { font-size:16px; border-left:4px solid var(--vurgu); padding-left:10px; margin-bottom:10px; }
+  .satir { display:grid; grid-template-columns:22px 1fr auto; gap:12px; align-items:center; padding:11px 6px; border-bottom:1px solid var(--cizgi); cursor:pointer; }
+  .satir:last-child { border-bottom:0; }
+  .satir input { width:18px; height:18px; accent-color:var(--vurgu); }
+  .satir small { display:block; color:var(--soluk); }
+  .durum { font-size:12px; font-weight:700; padding:3px 9px; border-radius:20px; background:var(--vurgu-yumusak); color:var(--vurgu); white-space:nowrap; }
+  .durum.u { background:var(--uyari-yumusak); color:var(--uyari); }
+  .ana { width:100%; margin-top:6px; background:var(--vurgu); color:#0b0b0b; border:0; border-radius:10px; padding:11px; font-weight:700; }
+  .ana:disabled { opacity:.45; cursor:default; }
+  .oneri { border:1px solid var(--cizgi); border-radius:12px; padding:12px; margin-top:10px; }
+  .oneri b { display:block; }
+  .oneri p { color:var(--metin2); font-size:14px; margin:4px 0; }
+  .oneri q { display:block; background:var(--yuzey2); border-radius:8px; padding:9px 11px; font-size:13.5px; margin:8px 0; }
+  .oneri button { background:none; border:1px solid var(--cizgi); border-radius:8px; padding:5px 11px; font-size:13px; }
+  .oneri button[aria-pressed="true"] { border-color:var(--vurgu); color:var(--vurgu); }
+  .bos { color:var(--soluk); font-size:14px; }
+  @media (max-width:760px) {
+    .ray { inset:auto 0 0 auto; width:auto; background:none; border:0; padding:12px; }
+    .ray i { display:none; }
+    .balon { left:auto; right:14px; bottom:90px; }
+    main { margin-left:0; padding-bottom:100px; }
+    .izgara { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="ray" aria-hidden="false">
+  <i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="7" rx="1.6"/><rect x="17" y="3" width="4" height="7" rx="1.6"/><rect x="3" y="13" width="6" height="8" rx="1.6"/><rect x="12" y="13" width="9" height="8" rx="1.6"/></svg></i>
+  <i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></i>
+  <i class="etkin" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c0-4.2 3.3-6.5 7.5-6.5s7.5 2.3 7.5 6.5"/></svg></i>
+  <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.6 1.6L8 4.7M3.5 12l1.6 1.6L8 10.7M3.5 18l1.6 1.6L8 16.7"/></svg></i>
+  <button class="foy" id="foy" aria-label="FOY" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 5V3"/><circle cx="12" cy="2.6" r=".9"/><rect x="4" y="5" width="16" height="13" rx="5"/><path d="M9 10.5v1M15 10.5v1M9.5 14.2c1.6 1.1 3.4 1.1 5 0M10 18l-2 3v-3"/></svg></button>
+  <span class="foy-ad" aria-hidden="true">FOY</span>
+</nav>
+<div class="balon" id="balon" hidden><span data-m="foySoz"></span><br><button id="foySec" data-m="foyDugme"></button></div>
+
+<main>
+  <div class="ust">
+    <h1 data-m="baslik"></h1>
+    <a class="geri" id="geri" href="/#projeler" data-m="geri"></a>
+  </div>
+  <p class="not"><span class="etiket" data-m="ornek"></span> <span data-m="not"></span></p>
+  <div class="cipler" id="cipler" role="group"></div>
+  <div class="izgara">
+    <section class="kart">
+      <h2 data-m="musteriler"></h2>
+      <div id="liste"></div>
+    </section>
+    <section class="kart">
+      <h2 data-m="iletisim"></h2>
+      <p class="bos" id="secim" aria-live="polite"></p>
+      <button class="ana" id="oner" data-m="oner"></button>
+      <div id="oneriler" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Bütün müşteriler ve öneriler uydurmadır; hiçbir yere ileti gönderilmez.
+  const dil = new URLSearchParams(location.search).get("lang") === "en" ? 1 : 0;
+  const M = {
+    baslik: ["Kitle seç, iletişim öner", "Pick an audience, get outreach ideas"],
+    geri: ["← Siteye dön", "← Back to the site"],
+    ornek: ["ÖRNEK VERİ", "SAMPLE DATA"],
+    not: ["Temsili demo: müşteriler ve öneriler uydurmadır, hiçbir şey gönderilmez.", "Illustrative demo: customers and suggestions are made up, nothing is sent."],
+    musteriler: ["Müşteriler", "Customers"],
+    iletisim: ["İletişim", "Outreach"],
+    musteri: ["Müşteri", "Customer"],
+    oner: ["İletişim öner", "Suggest outreach"],
+    secilen: ["müşteri seçildi.", "customer(s) selected."],
+    secin: ["Listeden müşteri seçin ya da yukarıdan bir kitle belirleyin.", "Select customers from the list, or pick an audience above."],
+    aksiyon: ["Önerilen aksiyon", "Suggested action"],
+    yapildi: ["Yapıldı olarak işaretle", "Mark as done"],
+    tamam: ["✓ Yapıldı", "✓ Done"],
+    foySoz: ["Segment kaybı riski taşıyan müşterileri sizin için seçebilirim.", "I can select the customers at risk of losing their segment."],
+    foyDugme: ["Riskte olanları seç", "Select at-risk"]
+  };
+  const m = k => M[k][dil];
+  const KITLELER = [
+    ["hepsi", ["Tümü", "All"]], ["risk", ["Riskte", "At risk"]], ["kullanmayan", ["Hak kullanmayan", "Unused benefits"]], ["yukselen", ["Yükselme adayı", "Upgrade candidates"]]
+  ];
+  const MUSTERILER = [
+    { no: 1, kitle: "risk", segment: "A",
+      bilgi: ["Bakiyesi segment eşiğinin altına yaklaşıyor", "Balance is nearing the segment threshold"],
+      aksiyon: ["Bu hafta portföy yöneticisi arasın", "Relationship manager to call this week"], kanal: ["Telefon", "Phone"],
+      mesaj: ["Merhaba, portföyünüzü birlikte gözden geçirmek için bu hafta kısa bir görüşme yapalım mı?", "Hello, shall we have a short call this week to review your portfolio together?"] },
+    { no: 2, kitle: "kullanmayan", segment: "A",
+      bilgi: ["Tanımlı haklarını üç aydır kullanmadı", "Has not used benefits for three months"],
+      aksiyon: ["Kullanmadığı hakları hatırlat", "Remind them of unused benefits"], kanal: ["SMS", "SMS"],
+      mesaj: ["Size tanımlı ayrıcalıklar sizi bekliyor. Ayrıntılar için bize ulaşabilirsiniz.", "Your benefits are waiting for you. Contact us for the details."] },
+    { no: 3, kitle: "yukselen", segment: "B",
+      bilgi: ["Üst segment eşiğine çok yakın", "Very close to the upper segment"],
+      aksiyon: ["Üst segment ayrıcalıklarını anlatan görüşme planla", "Plan a meeting about upper-segment benefits"], kanal: ["Yüz yüze", "In person"],
+      mesaj: ["Sizin için yeni ayrıcalıklar açılabilir. Uygun olduğunuz bir gün anlatmak isteriz.", "New benefits may open up for you. We would love to walk you through them."] },
+    { no: 4, kitle: "risk", segment: "B",
+      bilgi: ["Son üç ayda varlığı düzenli azaldı", "Assets have fallen steadily for three months"],
+      aksiyon: ["Şube ziyareti öner", "Invite to a branch visit"], kanal: ["Telefon", "Phone"],
+      mesaj: ["Beklentilerinizi dinlemek isteriz. Sizi şubemizde ağırlayalım mı?", "We would like to hear what you need. May we host you at our branch?"] },
+    { no: 5, kitle: "kullanmayan", segment: "B",
+      bilgi: ["Mobil uygulamayı hiç kullanmadı", "Has never used the mobile app"],
+      aksiyon: ["Uygulamayı tanıtan e-posta gönder", "Send an email introducing the app"], kanal: ["E-posta", "Email"],
+      mesaj: ["Ayrıcalıklarınızı uygulamadan tek ekranda görebilirsiniz.", "You can see all your benefits on one screen in the app."] }
+  ];
+  const secili = new Set(), yapilan = new Set();
+  let kitle = "hepsi", gosterilen = false;
+  const $ = id => document.getElementById(id);
+
+  function el(etiket, sinif, yazi) { const e = document.createElement(etiket); if (sinif) e.className = sinif; if (yazi) e.textContent = yazi; return e; }
+
+  function ciz() {
+    $("cipler").replaceChildren(...KITLELER.map(([anahtar, ad]) => {
+      const b = el("button", "cip", ad[dil]); b.type = "button";
+      b.setAttribute("aria-pressed", String(kitle === anahtar));
+      b.onclick = () => kitleSec(anahtar);
+      return b;
+    }));
+    $("liste").replaceChildren(...MUSTERILER.filter(x => kitle === "hepsi" || x.kitle === kitle).map(x => {
+      const satir = el("label", "satir");
+      const kutu = el("input"); kutu.type = "checkbox"; kutu.checked = secili.has(x.no);
+      kutu.onchange = () => { kutu.checked ? secili.add(x.no) : secili.delete(x.no); gosterilen = false; ciz(); };
+      const orta = el("div"); orta.append(el("b", "", m("musteri") + " " + x.no + " · Segment " + x.segment), el("small", "", x.bilgi[dil]));
+      const ad = KITLELER.find(k => k[0] === x.kitle)[1][dil];
+      satir.append(kutu, orta, el("span", "durum" + (x.kitle === "risk" ? " u" : ""), ad));
+      return satir;
+    }));
+    $("secim").textContent = secili.size ? secili.size + " " + m("secilen") : m("secin");
+    $("oner").disabled = !secili.size;
+    $("oneriler").replaceChildren(...(gosterilen ? MUSTERILER.filter(x => secili.has(x.no)) : []).map(x => {
+      const kart = el("article", "oneri");
+      const b = el("button", "", yapilan.has(x.no) ? m("tamam") : m("yapildi")); b.type = "button";
+      b.setAttribute("aria-pressed", String(yapilan.has(x.no)));
+      b.onclick = () => { yapilan.has(x.no) ? yapilan.delete(x.no) : yapilan.add(x.no); ciz(); };
+      kart.append(el("b", "", m("musteri") + " " + x.no + " · " + x.kanal[dil]), el("p", "", m("aksiyon") + ": " + x.aksiyon[dil]), el("q", "", x.mesaj[dil]), b);
+      return kart;
+    }));
+  }
+  // Kitle seçince o kitledeki herkes işaretlenir; "Tümü" seçimi temizler.
+  function kitleSec(anahtar) {
+    kitle = anahtar; gosterilen = false; secili.clear();
+    if (anahtar !== "hepsi") MUSTERILER.filter(x => x.kitle === anahtar).forEach(x => secili.add(x.no));
+    ciz();
+  }
+
+  document.documentElement.lang = dil ? "en" : "tr";
+  document.querySelectorAll("[data-m]").forEach(e => e.textContent = m(e.dataset.m));
+  $("geri").href = "/?lang=" + (dil ? "en" : "tr") + "#projeler";
+  $("oner").onclick = () => { gosterilen = true; ciz(); };
+  $("foy").onclick = () => { $("balon").hidden = !$("balon").hidden; $("foy").setAttribute("aria-expanded", String(!$("balon").hidden)); };
+  $("foySec").onclick = () => { $("balon").hidden = true; kitleSec("risk"); };
+  ciz();
+</script>
+</body>
+</html>

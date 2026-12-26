@@ -562,7 +562,39 @@
     <div class="dar">
       <h2 data-m="menuProjeler"></h2>
 
-      <!-- Proje 1: ReviewRadar -->
+      <!-- Proje 1: Firma Ortakları Kontrol Paneli -->
+      <article class="proje">
+        <div class="proje-bas">
+          <h3 data-m="panelBaslik"></h3>
+          <span class="durum" data-m="panelDurum"></span>
+          <span class="proje-yil">2026</span>
+        </div>
+        <p class="proje-alt" data-m="panelAlt"></p>
+        <p class="proje-ozet" data-m="panelOzet"></p>
+        <div class="gorseller on-gorsel">
+          <figure>
+            <a class="demo-link" href="demo/"><img src="img/panel-sube.png" srcset="img/panel-sube-720.png 720w, img/panel-sube.png 1440w" sizes="(min-width: 44rem) 44rem, 100vw" width="1440" height="900" loading="lazy" data-m-alt="panelOrnekAlt" alt=""></a>
+            <figcaption class="gorsel-not" data-m="panelOrnekNot"></figcaption>
+          </figure>
+        </div>
+        <div class="proje-baglanti">
+          <a class="dugme demo-link" href="demo/" data-m="demoDugme"></a>
+          <span data-paylasim="panel"></span>
+        </div>
+        <details class="proje-detay">
+          <summary data-m="detaylar"></summary>
+          <div class="gorseller">
+            <img src="img/panel-giris.webp" srcset="img/panel-giris-720.webp 720w, img/panel-giris.webp 1424w" sizes="(min-width: 44rem) 44rem, 100vw" width="1424" height="884" loading="lazy" data-m-alt="panelGirisAlt" alt="">
+          </div>
+          <dl class="adimlar">
+            <dt data-m="sorun"></dt>      <dd data-m="panelSorun"></dd>
+            <dt data-m="neYaptik"></dt>   <dd data-m="panelNeYaptik"></dd>
+            <dt data-m="sonuc"></dt>      <dd><span data-m="panelSonuc"></span><p class="gorsel-not" style="margin-top:1rem" data-m="panelNot"></p></dd>
+          </dl>
+        </details>
+      </article>
+
+      <!-- Proje 2: ReviewRadar -->
       <article class="proje">
         <div class="proje-bas">
           <h3>ReviewRadar</h3>
@@ -587,37 +619,6 @@
             <dt data-m="sorun"></dt>      <dd data-m="rrSorun"></dd>
             <dt data-m="neYaptim"></dt>   <dd data-m="rrNeYaptim"></dd>
             <dt data-m="sonuc"></dt>      <dd data-m="rrSonuc"></dd>
-          </dl>
-        </details>
-      </article>
-
-      <!-- Proje 2: Firma Ortakları Kontrol Paneli -->
-      <article class="proje">
-        <div class="proje-bas">
-          <h3 data-m="panelBaslik"></h3>
-          <span class="durum" data-m="panelDurum"></span>
-          <span class="proje-yil">2026</span>
-        </div>
-        <p class="proje-alt" data-m="panelAlt"></p>
-        <p class="proje-ozet" data-m="panelOzet"></p>
-        <div class="gorseller on-gorsel">
-          <figure>
-            <img src="img/panel-ornek.webp" srcset="img/panel-ornek-720.webp 720w, img/panel-ornek.webp 1440w" sizes="(min-width: 44rem) 44rem, 100vw" width="1440" height="900" loading="lazy" data-m-alt="panelOrnekAlt" alt="">
-            <figcaption class="gorsel-not" data-m="panelOrnekNot"></figcaption>
-          </figure>
-        </div>
-        <div class="proje-baglanti">
-          <span data-paylasim="panel"></span>
-        </div>
-        <details class="proje-detay">
-          <summary data-m="detaylar"></summary>
-          <div class="gorseller">
-            <img src="img/panel-giris.webp" srcset="img/panel-giris-720.webp 720w, img/panel-giris.webp 1424w" sizes="(min-width: 44rem) 44rem, 100vw" width="1424" height="884" loading="lazy" data-m-alt="panelGirisAlt" alt="">
-          </div>
-          <dl class="adimlar">
-            <dt data-m="sorun"></dt>      <dd data-m="panelSorun"></dd>
-            <dt data-m="neYaptik"></dt>   <dd data-m="panelNeYaptik"></dd>
-            <dt data-m="sonuc"></dt>      <dd><span data-m="panelSonuc"></span><p class="gorsel-not" style="margin-top:1rem" data-m="panelNot"></p></dd>
           </dl>
         </details>
       </article>
@@ -823,7 +824,7 @@ const OZGECMIS = [
       foto: "img/elit-patron-odulu.jpg", afis: true,
       fotoAlt: { tr: "Elit Patron programının International Finance Awards 2026 ödül duyurusu", en: "Announcement of the Elit Patron programme's International Finance Awards 2026 win" },
       bolum: "honors", linkedin: "" },
-    { ad: { tr: "Genel Müdür Yardımcısı ödülü", en: "Deputy General Manager's award" },
+    { ad: { tr: "Genel Müdür Yardımcısı'ndan ödül", en: "Award from the Deputy General Manager" },
       alt: { tr: "Kuveyt Türk Yapay Zekâ Laboratuvarı · Ekip arkadaşımla sunduğumuz Firma Ortakları Kontrol Paneli, KOBİ Bankacılığı'ndan sorumlu Genel Müdür Yardımcımızın ödülüne layık görüldü · Kasım 2026",
              en: "Kuveyt Türk AI Lab · The Business Partners dashboard I presented with a teammate received an award from the Deputy General Manager responsible for SME Banking · November 2026" },
       foto: "img/gmy-odulu.jpg", foto600: "img/gmy-odulu-600.jpg",
@@ -1061,7 +1062,7 @@ const METINLER = {
     rrDugme: "Siteyi aç →",
     detaylar: "Detaylar",
     rrOzet: "Ürün yorumlarından rakiplerin en çok şikâyet aldığı konuları ve sevilen yönleri tek ekranda gösteriyor. 141 ürün, 24.500 yorum.",
-    panelOzet: "Birkaç saat uğraştığımız sorguları ve Excel tablolarını tek tıkla karşımıza getiriyor. Genel Müdür Yardımcısı ödülü aldı.",
+    panelOzet: "Birkaç saat uğraştığımız sorguları ve Excel tablolarını tek tıkla karşımıza getiriyor. Genel Müdür Yardımcısı'ndan ödül aldı.",
     cvIndir: "CV'yi indir (PDF)", cvKisa: "CV (PDF)",
     zcBaslik: "Zaman çizelgesi", zcBugun: "Bugün", zcDevam: "devam ediyor", zcBeklenen: "beklenen", zcAciklama: "Eğitim ve kariyerin zaman çizelgesi",
     paylasimOku: "LinkedIn'deki paylaşımı oku",
@@ -1077,9 +1078,10 @@ const METINLER = {
     panelNeYaptik: "<a href=\"https://www.linkedin.com/in/beyza%C3%A7iftci/\" target=\"_blank\" rel=\"noopener\">Beyza Çiftci Aytunç</a> ile birlikte, bu tekrar eden işleri tek bir panelde toplamaya karar verdik ve paneli yapay zekâ destekli araçlarla geliştirdik. Panel, firma ortağı performansını bankadan şubeye kadar her seviyede izlemeyi sağlıyor. Temsilcilere günlük öncelik listeleri ve aksiyon dosyaları hazırlıyor. Kullanıcıların sade bir dille sordukları soruları müşteri listesine çeviriyor. Yönetim raporunu da kendisi oluşturuyor.",
     panelSonuc: "Örnek verilerle yaptığımız sunumun ardından çalışma ödüllendirildi. Panel artık ekibimizin her gün kullandığı bir araç; bölgeler de kullanmaya başlıyor.",
     panelNot: "Ekran görüntüleri örnek verilerle hazırlanmıştır.",
+    demoDugme: "Demoyu dene →",
     panelOrnekNot: "Uygulama içi ekranda tasarımdan veriye her şey temsilidir, orijinal uygulama değildir.",
     panelGirisAlt: "Kontrol Paneli giriş ekranı",
-    panelOrnekAlt: "Kontrol Paneli'nin örnek verilerle hazırlanmış temsili ekranı: soru kutusu, dört metrik kartı ve segment tablosu",
+    panelOrnekAlt: "Kontrol Paneli'nin örnek verilerle hazırlanmış temsili ekranı: dört özet kartı, şube karşılaştırma tablosu ve varlık dağılımı",
 
     ulke: "ülke",
     sonDuraklar: "Son duraklar",
@@ -1126,7 +1128,7 @@ const METINLER = {
     rrDugme: "Open the site →",
     detaylar: "Details",
     rrOzet: "Turns product reviews into one screen of competitors' most common complaints and what customers like. 141 products, 24,500 reviews.",
-    panelOzet: "Queries and Excel sheets that used to take us a few hours now come up in one click. Received a Deputy General Manager award.",
+    panelOzet: "Queries and Excel sheets that used to take us a few hours now come up in one click. Received an award from the Deputy General Manager.",
     cvIndir: "Download CV (PDF)", cvKisa: "CV (PDF)",
     zcBaslik: "Timeline", zcBugun: "Today", zcDevam: "present", zcBeklenen: "expected", zcAciklama: "Timeline of education and career",
     paylasimOku: "Read the LinkedIn post",
@@ -1142,9 +1144,10 @@ const METINLER = {
     panelNeYaptik: "Together with <a href=\"https://www.linkedin.com/in/beyza%C3%A7iftci/\" target=\"_blank\" rel=\"noopener\">Beyza Çiftci Aytunç</a>, we decided to bring this repetitive work into a single dashboard and built it with AI-assisted tools. It tracks business partner performance at every level, from the whole bank down to individual branches. It prepares daily priority lists and action files for representatives, turns questions asked in plain language into customer lists, and generates the management report on its own.",
     panelSonuc: "After we presented it with sample data, the work received an award. Our team now uses the dashboard every day, and the bank's regions are starting to use it too.",
     panelNot: "Screenshots use sample data.",
+    demoDugme: "Try the demo →",
     panelOrnekNot: "In the in-app screen, everything from design to data is representative; it is not the original application.",
     panelGirisAlt: "Dashboard sign-in screen",
-    panelOrnekAlt: "Representative dashboard screen built with sample data: a question box, four metric cards and a segment table",
+    panelOrnekAlt: "Representative dashboard screen built with sample data: four summary cards, a branch comparison table and asset breakdown",
 
     ulke: "countries",
     sonDuraklar: "Latest stops",
@@ -1446,6 +1449,7 @@ function zamanCizelgesiniYaz() {
 
 function ozgecmisiYaz() {
   zamanCizelgesiniYaz();
+  document.querySelectorAll(".demo-link").forEach(a => a.href = "demo/?lang=" + dil);
   document.getElementById("cvDugme").href = document.getElementById("girisCv").href = CV_DOSYALARI[dil];
   const kutu = document.getElementById("ozgecmisIcerik");
   kutu.innerHTML = "";
