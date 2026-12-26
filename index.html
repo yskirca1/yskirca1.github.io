@@ -1706,7 +1706,8 @@ function iletisimiYaz() {
     : 'LinkedIn <span class="yakinda">' + m("yakinda") + '</span>';
   const adres = epostaAdresi();
   const a = document.createElement("button");
-  a.type = "button"; a.className = "eposta-tetik"; a.textContent = adres;
+  a.type = "button"; a.className = "eposta-tetik"; a.textContent = m("eposta");
+  a.setAttribute("aria-label", m("eposta") + ": " + adres);
   a.setAttribute("aria-haspopup", "dialog"); a.setAttribute("aria-expanded", "false"); a.setAttribute("aria-controls", "epostaMenu");
   a.addEventListener("click", () => epostaMenusuAc(a));
   document.getElementById("eposta").replaceChildren(a);
